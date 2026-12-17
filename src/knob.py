@@ -1,5 +1,6 @@
 import board
 from adafruit_seesaw import digitalio, rotaryio, seesaw
+import time
 
 class Knob:
     def __init__(self, knob_id):

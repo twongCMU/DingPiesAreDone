@@ -119,6 +119,10 @@ def get_target_time_minutes(knob) -> int:
 
             target_minutes = start_minutes + current_change_val
             print(f"{time_lastchanged}: {target_minutes}")
+            if target_minutes < 0:
+                print("minutes was negative; returning")
+                knob.reinit()
+                return 0
             unicorn.write_four(str(target_minutes)+"00")
             last_change_val = current_change_val
         time.sleep(.1)
